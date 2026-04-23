@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Film Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E2001A;
+    --bg: #0a0a0a;
+    --bg2: #141414;
+    --bg3: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f0;
+    --text2: #999;
+    --text3: #666;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 0 0 60px;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: #000;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .red-dot {
+    width: 22px; height: 22px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: #fff;
+    line-height: 1;
+  }
+  .header-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 3px;
+  }
+
+  /* CAMERAS */
+  .cameras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 20px 16px 0;
+  }
+  .camera-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .camera-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .camera-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .camera-stock {
+    font-size: 11px;
+    color: var(--red);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 28px 16px 0;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  /* TABLE */
+  .film-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .film-table th {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 400;
+    padding: 0 0 10px;
+    text-align: left;
+    border-bottom: 0.5px solid var(--border2);
+  }
+  .film-table th:nth-child(2) { text-align: center; width: 48px; }
+  .film-table td {
+    padding: 12px 8px 12px 0;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+  }
+  .film-table td:nth-child(2) { text-align: center; }
+  .film-table tr:last-child td { border-bottom: none; }
+
+  .stock-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .badge {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+  .badge-pro { background: rgba(226,0,26,0.15); color: var(--red); }
+  .badge-consumer { background: var(--bg3); color: var(--text3); border: 0.5px solid var(--border2); }
+  .badge-main { background: var(--red); color: #fff; }
+  .badge-secondary { background: var(--bg3); color: var(--text2); border: 0.5px solid var(--border2); }
+
+  .iso-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1;
+    margin-top: 6px;
+  }
+  .one-line { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* EXPAND */
+  .expand-btn {
+    font-size: 11px;
+    color: var(--red);
+    background: none;
+    border: none;
+    padding: 4px 0 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    display: block;
+  }
+  .detail {
+    display: none;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--bg3);
+    border-radius: 8px;
+    border-left: 2px solid var(--red);
+  }
+  .detail.open { display: block; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 0.5px solid var(--border); margin: 28px 16px 0; }
+
+  /* COMPARE BOX */
+  .compare-box {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .compare-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+  .compare-row {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .compare-row:last-child { margin-bottom: 0; }
+  .compare-stock { font-weight: 500; color: var(--text); width: 40px; flex-shrink: 0; }
+
+  /* ISO GRID */
+  .iso-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .iso-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .iso-range {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .iso-desc {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* ALARIS BOX */
+  .alaris-box {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .alaris-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text2);
+  }
+  .alaris-row:last-child { border-bottom: none; }
+  .alaris-old { color: var(--text3); text-decoration: line-through; }
+  .alaris-arrow { color: var(--border2); margin: 0 8px; }
+  .alaris-new { color: var(--red); font-weight: 500; }
+  .alaris-note {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px 16px 0;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="red-dot"></div>
+  <div class="header-text">
+    <div class="header-title">Film Reference</div>
+    <div class="header-sub">Joel Barnabas · Leica M Kit</div>
+  </div>
+</header>
+
+<!-- CAMERAS -->
+<div class="cameras">
+  <div class="camera-card">
+    <div class="camera-label">Silver MP · Color</div>
+    <div class="camera-name">Color Body</div>
+    <div class="camera-stock">Ektacolor Pro 400</div>
+  </div>
+  <div class="camera-card">
+    <div class="camera-label">Black Paint MP · B&W</div>
+    <div class="camera-name">B&W Body</div>
+    <div class="camera-stock">HP5 Plus 400</div>
+  </div>
+</div>
+
+<!-- COLOR FILM -->
+<div class="section">
+  <div class="section-label">Color Film — Kodak</div>
+  <table class="film-table">
+    <thead>
+      <tr>
+        <th>Stock</th>
+        <th>ISO</th>
+        <th>Character</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="stock-name">Kodacolor 100</div>
+          <span class="badge badge-consumer">Consumer</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Clean, neutral color. Needs good light. You have one roll — save it for a bright sunny day. Good to compare vs Ektacolor to see the difference between consumer and pro grade.</div>
+        </td>
+        <td><div class="iso-num">100</div></td>
+        <td><div class="one-line">Clean, neutral. Sunny days only.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Kodak Gold 200</div>
+          <span class="badge badge-consumer">Consumer</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Warm golden cast, visible grain, affordable. Great casual outdoor film. One of the most popular beginner stocks in the world.</div>
+        </td>
+        <td><div class="iso-num">200</div></td>
+        <td><div class="one-line">Warm, golden cast. Casual outdoor.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">UltraMax 400</div>
+          <span class="badge badge-consumer">Consumer</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Your current main color stock. Punchy, forgiving, versatile. Great for learning — very hard to mess up. Works in most lighting conditions.</div>
+        </td>
+        <td><div class="iso-num">400</div></td>
+        <td><div class="one-line">Punchy, forgiving. Your current main.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Ektacolor Pro 160</div>
+          <span class="badge badge-pro">Pro = Portra 160</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Same emulsion as Portra 160, now distributed by Eastman Kodak. Ultra-fine grain, natural skin tones, soft accurate color. Needs good light. Excellent for portraits and controlled outdoor shoots. The one you meant to buy.</div>
+        </td>
+        <td><div class="iso-num">160</div></td>
+        <td><div class="one-line">Ultra-fine grain. Portraits in good light.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Ektacolor Pro 400</div>
+          <span class="badge badge-pro">Pro = Portra 400</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Same emulsion as Portra 400 — one of the greatest color films ever made. Fine grain, gorgeous skin tones, outstanding exposure latitude. Works in almost any light. You have 2 rolls. This is your target main color stock going forward.</div>
+        </td>
+        <td><div class="iso-num">400</div></td>
+        <td><div class="one-line">The best all-around color film. Use freely.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Ektacolor Pro 800</div>
+          <span class="badge badge-pro">Pro = Portra 800</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Same emulsion as Portra 800. Slightly more grain but still beautiful. Warm, rich tones. Reach for this at dusk, indoors with available light, or any time you need speed without sacrificing quality.</div>
+        </td>
+        <td><div class="iso-num">800</div></td>
+        <td><div class="one-line">Low light. Warm, rich, slight grain.</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr>
+
+<!-- B&W FILM -->
+<div class="section">
+  <div class="section-label">B&W Film — Your Kit</div>
+  <table class="film-table">
+    <thead>
+      <tr>
+        <th>Stock</th>
+        <th>ISO</th>
+        <th>Character</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="stock-name">Ilford HP5 Plus</div>
+          <span class="badge badge-main">Primary</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Your main B&W stock. Smooth, modern rendering, beautiful mid-tones. Extremely forgiving — shoot it anywhere from ISO 200 to 1600. You're developing this yourself with the Ago processor in HC-110 Dil. B. Hard to make a bad image with it.</div>
+        </td>
+        <td><div class="iso-num">400</div></td>
+        <td><div class="one-line">Smooth, modern, forgiving. Your main.</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Kodak Tri-X 400</div>
+          <span class="badge badge-secondary">Secondary</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">The film Cartier-Bresson, Winogrand, and Robert Frank shot. Grittier, higher contrast, classic grain. Very different feel from HP5 — more attitude. Try pushing it to 800 or 1600 for extra drama. A great complement to HP5.</div>
+        </td>
+        <td><div class="iso-num">400</div></td>
+        <td><div class="one-line">Gritty, contrasty, classic. More attitude.</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="compare-box">
+    <div class="compare-label">HP5 vs Tri-X</div>
+    <div class="compare-row">
+      <span class="compare-stock">HP5</span>
+      Smoother · Modern · Forgiving · Great tonal range
+    </div>
+    <div class="compare-row">
+      <span class="compare-stock">Tri-X</span>
+      Grittier · More contrast · Classic look · More character
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ISO GUIDE -->
+<div class="section">
+  <div class="section-label">ISO at a Glance</div>
+  <div class="iso-grid">
+    <div class="iso-card">
+      <div class="iso-range">50–100</div>
+      <div class="iso-desc">Bright sun only. Ultra-fine grain.</div>
+    </div>
+    <div class="iso-card">
+      <div class="iso-range">160–200</div>
+      <div class="iso-desc">Good daylight. Very fine grain.</div>
+    </div>
+    <div class="iso-card">
+      <div class="iso-range">400</div>
+      <div class="iso-desc">All-around sweet spot. Most shooting.</div>
+    </div>
+    <div class="iso-card">
+      <div class="iso-range">800+</div>
+      <div class="iso-desc">Low light. More grain, more mood.</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ALARIS VS EASTMAN -->
+<div class="section">
+  <div class="section-label">Alaris vs Eastman — The Short Version</div>
+  <div class="alaris-box">
+    <div class="alaris-row">
+      <span class="alaris-old">Portra 160</span>
+      <span class="alaris-arrow">→</span>
+      <span class="alaris-new">Ektacolor Pro 160</span>
+    </div>
+    <div class="alaris-row">
+      <span class="alaris-old">Portra 400</span>
+      <span class="alaris-arrow">→</span>
+      <span class="alaris-new">Ektacolor Pro 400</span>
+    </div>
+    <div class="alaris-row">
+      <span class="alaris-old">Portra 800</span>
+      <span class="alaris-arrow">→</span>
+      <span class="alaris-new">Ektacolor Pro 800</span>
+    </div>
+    <div class="alaris-note">
+      Same film, new name. After Kodak's 2012 bankruptcy, Alaris owned the Portra trademark. Eastman now sells direct under new names. Buy whichever is available.
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Ago Processor · Valoi Easy35 · Fujifilm + Nikkor 55 Macro
+</div>
+
+<script>
+function toggle(btn) {
+  var detail = btn.nextElementSibling;
+  var isOpen = detail.classList.contains('open');
+  detail.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '+ details' : '− details';
+}
+</script>
+
+</body>
+</html>
