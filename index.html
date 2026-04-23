@@ -148,6 +148,7 @@
   .badge-consumer { background: var(--bg3); color: var(--text3); border: 0.5px solid var(--border2); }
   .badge-main { background: var(--red); color: #fff; }
   .badge-secondary { background: var(--bg3); color: var(--text2); border: 0.5px solid var(--border2); }
+  .badge-explore { background: rgba(255,255,255,0.06); color: var(--text3); border: 0.5px solid var(--border); }
 
   .iso-num {
     font-family: 'Bebas Neue', sans-serif;
@@ -210,7 +211,7 @@
     line-height: 1.5;
   }
   .compare-row:last-child { margin-bottom: 0; }
-  .compare-stock { font-weight: 500; color: var(--text); width: 40px; flex-shrink: 0; }
+  .compare-stock { font-weight: 500; color: var(--text); width: 60px; flex-shrink: 0; }
 
   /* ISO GRID */
   .iso-grid {
@@ -347,7 +348,7 @@
           <div class="stock-name">Ektacolor Pro 160</div>
           <span class="badge badge-pro">Pro = Portra 160</span>
           <button class="expand-btn" onclick="toggle(this)">+ details</button>
-          <div class="detail">Same emulsion as Portra 160, now distributed by Eastman Kodak. Ultra-fine grain, natural skin tones, soft accurate color. Needs good light. Excellent for portraits and controlled outdoor shoots. The one you meant to buy.</div>
+          <div class="detail">Same emulsion as Portra 160, now distributed by Eastman Kodak. Ultra-fine grain, natural skin tones, soft accurate color. Needs good light. Excellent for portraits and controlled outdoor shoots.</div>
         </td>
         <td><div class="iso-num">160</div></td>
         <td><div class="one-line">Ultra-fine grain. Portraits in good light.</div></td>
@@ -410,11 +411,21 @@
         <td><div class="iso-num">400</div></td>
         <td><div class="one-line">Gritty, contrasty, classic. More attitude.</div></td>
       </tr>
+      <tr>
+        <td>
+          <div class="stock-name">Leica Monopan 50</div>
+          <span class="badge badge-explore">Explore = Adox HR-50</span>
+          <button class="expand-btn" onclick="toggle(this)">+ details</button>
+          <div class="detail">Same emulsion as Adox HR-50 — same story as Ektacolor/Portra, different name. Ultra-slow, ultra-fine grain. Completely different proposition from HP5 and Tri-X — this is a specialized stock for when you want maximum sharpness and near-zero grain. Needs bright light or a tripod. Since you develop yourself, the usual lab IR-sensor fogging concern doesn't apply — you have full control. Worth trying when you're ready to experiment beyond your two main stocks.</div>
+        </td>
+        <td><div class="iso-num">50</div></td>
+        <td><div class="one-line">Ultra-fine grain. Bright light only. Explore.</div></td>
+      </tr>
     </tbody>
   </table>
 
   <div class="compare-box">
-    <div class="compare-label">HP5 vs Tri-X</div>
+    <div class="compare-label">B&W at a Glance</div>
     <div class="compare-row">
       <span class="compare-stock">HP5</span>
       Smoother · Modern · Forgiving · Great tonal range
@@ -422,6 +433,10 @@
     <div class="compare-row">
       <span class="compare-stock">Tri-X</span>
       Grittier · More contrast · Classic look · More character
+    </div>
+    <div class="compare-row">
+      <span class="compare-stock">Monopan</span>
+      Ultra-fine · Slowest · Specialized · Explore later
     </div>
   </div>
 </div>
